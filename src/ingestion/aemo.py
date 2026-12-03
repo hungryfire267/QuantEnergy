@@ -1,9 +1,9 @@
+import boto3
 
 from datetime import date, timedelta
 from dateutil.relativedelta import relativedelta
 
-from datetime import date
-from dateutil.relativedelta import relativedelta
+import requests
 
 today = date.today()
 
@@ -24,3 +24,7 @@ while current_date <= end_date:
         
 
     current_date += relativedelta(months=1)
+    
+s3 = boto3.client("s3")
+
+def 
