@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Iterable
+from typing import BinaryIO, Iterable
 
 import boto3
 
@@ -16,6 +16,21 @@ class S3Storage:
 		object_key = key or path.name
 		self.client.upload_file(str(path), self.bucket, object_key)
 		return f"s3://{self.bucket}/{object_key}"
+
+	def upload_fileobj(
+		self,
+		file_obj: BinaryIO,
+		key: str,
+		content_type: str | None = None,
+	) -> str:
+		extra_args = {"ContentType": content_type} if content_type else None
+		self.client.upload_fileobj(
+			file_obj,
+			self.bucket,
+			key,
+			ExtraArgs=extra_args,
+		)
+		return f"s3://{self.bucket}/{key}"
 
 	def download_file(self, key: str, file_path: str | Path) -> Path:
 		path = Path(file_path)
