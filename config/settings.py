@@ -23,10 +23,10 @@ STATE_PREFIXES = {
 
 
 CAPITAL_CITIES = {
-    "NSW": ["Sydney", "Canberra"], 
-    "QLD": ["Brisbane"], 
-    "SA": ["Adelaide"], 
-    "TAS": ["Hobart"], 
-    "VIC": ["Melbourne"]
+    "NSW": "Sydney",
+    "QLD": "Brisbane",
+    "SA": "Adelaide",
+    "TAS": "Hobart",
+    "VIC": "Melbourne"
 }
 
