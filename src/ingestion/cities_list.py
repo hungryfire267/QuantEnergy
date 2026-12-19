@@ -1,4 +1,7 @@
+from dotenv import load_dotenv
+from google import genai
 import pandas as pd
+import os
 
 from config.settings import (
     ABS_URL,
@@ -6,6 +9,12 @@ from config.settings import (
     STATE_PREFIXES, 
     CAPITAL_CITIES
 )
+
+
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+gemini_client = genai.Client(api_key=GOOGLE_API_KEY)
 
 class CityListIngestor: 
     def __init__(self): 
@@ -92,6 +101,20 @@ class CityListIngestor:
             .rename_axis("Region")
             .reset_index()
         )
+        
+    def get_coordinates(self, df: pd.DataFrame, state: str) -> pd.DataFrame: 
+        new_df = df[["Region", "Population"]].copy() 
+        
+        prompt = f"""
+            Please provide the latitude and longitude for each of the following
+            regions in {state}, Australia based on the region names and population data.
+            Make the best guess for the coordinates if the region name is not specific enough.
+            The output should be in the following format:
+            Pandas DataFrame should be returned with the columns: Region, Population,Latitude, Longitude.
+        """
+        
+        response = 
+        pass
 
     def run_data(self, state: str) -> pd.DataFrame:
         df = self.retrieve_df()
@@ -111,6 +134,9 @@ class CityListIngestor:
                 }
             ]
         )
+        
+        cities_df = pd.concat([capital_city_data, regional_data], ignore_index=True)
+        
         return pd.concat([capital_city_data, regional_data], ignore_index=True)
     
 df_nsw = CityListIngestor().run_data("NSW")
